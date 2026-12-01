@@ -44,7 +44,7 @@ plugins {
   id("idea")
   // Plugin to create executable jars
   //noinspection SpellCheckingInspection
-  id("com.gradleup.shadow").version("8.3.11")
+  id("com.gradleup.shadow").version("9.6.0")
   // Plugin to display the Gradle task graph
   //noinspection SpellCheckingInspection
   id("org.barfuin.gradle.taskinfo").version("2.2.1")
