@@ -96,7 +96,7 @@ val googleCloudLibrariesVersion = "26.91.0"
 
 // Versions of testing dependencies
 val junitVersion = "5.14.4"
-val mockitoVersion = "5.24.0"
+val mockitoVersion = "5.25.0"
 @Suppress("SpellCheckingInspection")
 val hamKrestVersion = "1.8.0.1"
 val mockitoKotlinVersion = "4.1.0"
