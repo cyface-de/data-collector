@@ -36,7 +36,7 @@ services:
   # Mongo Database Container
   mongo:
     container_name: collector_mongo
-    image: mongo:5.0.16
+    image: mongo:5.0.33
     ports:
       - "127.0.0.1:27019:27017"
     volumes:
