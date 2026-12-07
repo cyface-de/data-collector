@@ -22,12 +22,32 @@ import de.cyface.collector.handler.exception.PayloadTooLarge
 import de.cyface.collector.handler.exception.Unparsable
 import de.cyface.collector.model.ContentRange
 import io.vertx.core.http.HttpServerRequest
+import io.vertx.ext.web.RoutingContext
+import io.vertx.ext.web.Session
 import java.util.Locale
 
 /**
  * A regular expression to check the range HTTP header parameter value.
  */
 private val RANGE_VALUE_CHECK = "bytes \\*/[0-9]+".toRegex()
+
+/**
+ * The name of the header field with the range of the uploaded bytes.
+ */
+private const val CONTENT_RANGE_FIELD = "Content-Range"
+
+/**
+ * Provides the session of this request.
+ *
+ * The `SessionHandler` of the API router creates a session for each
+ * request. A missing session is thus a server error and not a client error.
+ *
+ * @return The session of this request.
+ * @throws IllegalStateException If no `SessionHandler` ran before.
+ */
+fun RoutingContext.requireSession(): Session = checkNotNull(session()) {
+    "No session available. Did the SessionHandler run before this handler?"
+}
 
 /**
  * Checks if the information about the upload size in the header exceeds the {@param measurementLimit}.
@@ -83,7 +103,7 @@ fun HttpServerRequest.checkBodySize(measurementLimit: Long, uploadLengthField: S
  * `bytes *\/SIZE` but not `bytes *\/\*` (ignore the escape-characters `\` in the documentation).
  */
 fun HttpServerRequest.hasValidContentRange(): Boolean {
-    val rangeRequest = headers().get("Content-Range")
+    val rangeRequest = headers().get(CONTENT_RANGE_FIELD) ?: return false
     return rangeRequest.matches(RANGE_VALUE_CHECK)
 }
 
@@ -93,12 +113,14 @@ fun HttpServerRequest.hasValidContentRange(): Boolean {
  *
  * @param bodySize The number of bytes expected from this request.
  * @return The extracted content range information
- * @throws Unparsable If the content range does not match the body size information
+ * @throws Unparsable If the content range is missing or does not match the
+ * body size information
  */
 @Throws(Unparsable::class)
 fun HttpServerRequest.contentRange(bodySize: Long): ContentRange {
     // The client informs what data is attached: `bytes fromIndex-toIndex/totalBytes`
-    val contentRangeString = headers().get("Content-Range")
+    val contentRangeString = headers().get(CONTENT_RANGE_FIELD)
+        ?: throw Unparsable("The header misses the field $CONTENT_RANGE_FIELD")
     val contentRange = ContentRange.fromHTTPHeader(contentRangeString)
 
     // Make sure content-length matches the content range (to-from+1)

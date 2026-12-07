@@ -71,11 +71,12 @@ class PreRequestHandler(
         try {
             logger.info("Received new upload pre-request.")
             val request = ctx.request()
-            val session = ctx.session()
+            val session = ctx.requireSession()
 
             // Check request
             request.checkBodySize(uploadLimit, X_UPLOAD_CONTENT_LENGTH_FIELD)
             val metaDataJson = ctx.body().asJsonObject()
+                ?: throw InvalidMetaData("The request body has no metadata.")
             val uploadable = uploadableFactory.from(metaDataJson)
             uploadable.check(session)
 

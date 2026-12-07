@@ -18,6 +18,7 @@
  */
 package de.cyface.collector.handler
 
+import de.cyface.collector.handler.exception.InvalidMetaData
 import de.cyface.collector.handler.exception.PayloadTooLarge
 import de.cyface.collector.handler.upload.ConflictDiagnostics
 import de.cyface.collector.handler.upload.PreRequestHandler
@@ -180,6 +181,23 @@ class PreRequestTest {
 
         // Assert
         verify(mockRoutingContext).fail(Mockito.eq(422), any(PayloadTooLarge::class.java))
+    }
+
+    @Test
+    fun `PreRequest without a metadata body returns status 422`() {
+        // Arrange
+        whenever(mockRequest.headers()).thenReturn(preRequestHeaders(50))
+        whenever(mockRoutingContext.body()).thenReturn(mockBody)
+        whenever(mockBody.asJsonObject()).thenReturn(null)
+
+        // Act
+        oocut.handle(mockRoutingContext)
+
+        // Assert
+        verify(mockRoutingContext).fail(
+            Mockito.eq(422),
+            any(InvalidMetaData::class.java)
+        )
     }
 
     private fun preRequestBody(deviceId: String): JsonObject {

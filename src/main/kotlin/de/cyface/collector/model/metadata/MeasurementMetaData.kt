@@ -66,11 +66,11 @@ data class MeasurementMetaData(
      * @return The extracted metadata.
      */
     constructor(headers: MultiMap) : this(
-        headers.get(FormAttributes.LENGTH.value).toDouble(),
-        headers.get(FormAttributes.LOCATION_COUNT.value).toLong(),
+        headers.requireField(FormAttributes.LENGTH).toDouble(),
+        headers.requireField(FormAttributes.LOCATION_COUNT).toLong(),
         GeoLocation.createStartLocation(headers),
         GeoLocation.createEndLocation(headers),
-        headers.get(FormAttributes.MODALITY.value)
+        headers.requireField(FormAttributes.MODALITY)
     )
 
     init {

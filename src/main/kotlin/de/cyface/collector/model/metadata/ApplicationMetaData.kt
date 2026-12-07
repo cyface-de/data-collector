@@ -58,8 +58,8 @@ data class ApplicationMetaData(
      * @return The extracted metadata.
      */
     constructor(headers: MultiMap) : this(
-        headers.get(FormAttributes.APPLICATION_VERSION.value),
-        headers.get(FormAttributes.FORMAT_VERSION.value).toInt()
+        headers.requireField(FormAttributes.APPLICATION_VERSION),
+        headers.requireField(FormAttributes.FORMAT_VERSION).toInt()
     )
 
     init {
