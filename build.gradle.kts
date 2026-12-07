@@ -18,6 +18,7 @@
  */
 import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
 import io.gitlab.arturbosch.detekt.Detekt
+import io.gitlab.arturbosch.detekt.DetektCreateBaselineTask
 import org.jetbrains.dokka.base.DokkaBase
 import org.jetbrains.dokka.base.DokkaBaseConfiguration
 import org.jetbrains.dokka.gradle.DokkaTask
@@ -44,7 +45,7 @@ plugins {
   id("idea")
   // Plugin to create executable jars
   //noinspection SpellCheckingInspection
-  id("com.gradleup.shadow").version("8.3.11")
+  id("com.gradleup.shadow").version("9.6.1")
   // Plugin to display the Gradle task graph
   //noinspection SpellCheckingInspection
   id("org.barfuin.gradle.taskinfo").version("2.2.1")
@@ -83,14 +84,14 @@ tasks.run.get().args(
 )
 
 kotlin {
-  jvmToolchain(17)
+  jvmToolchain(25)
 }
 
 val vertxVersion = "4.5.35"
 val micrometerVersion = "1.12.13"
 val commonsLangVersion = "3.21.0"
 val logbackVersion = "1.6.6"
-val gradleWrapperVersion = "8.14.6"
+val gradleWrapperVersion = "9.9.3"
 val googleCloudLibrariesVersion = "26.91.0"
 
 // Versions of testing dependencies
@@ -107,6 +108,7 @@ val kotlinxVersion = "1.11.0"
 
 tasks.wrapper {
   gradleVersion = gradleWrapperVersion
+  distributionType = Wrapper.DistributionType.ALL
 }
 
 dependencies {
@@ -213,7 +215,7 @@ publishing {
     }
     maven {
       name = "local"
-      url = uri("file://${rootProject.buildDir}/repo")
+      url = uri(rootProject.layout.buildDirectory.dir("repo"))
     }
   }
 }
@@ -223,7 +225,7 @@ repositories {
   mavenCentral()
   maven {
     name = "local"
-    url = uri("file://${rootProject.buildDir}/repo")
+    url = uri(rootProject.layout.buildDirectory.dir("repo"))
   }
   maven {
     name = "github"
@@ -278,7 +280,12 @@ detekt {
   baseline = file("$projectDir/config/baseline.xml") // a way of suppressing issues before introducing detekt
 }
 
+// Detekt 1.23 knows JVM targets up to 22 only. The value just sets up the
+// analysis of Detekt and does not change the byte code of the build.
+val detektJvmTarget = "22"
+
 tasks.withType<Detekt>().configureEach {
+  jvmTarget = detektJvmTarget
   reports {
     html.required.set(true) // observe findings in your browser with structure and code snippets
     // xml.required.set(true) // checkstyle like format mainly for integrations like Jenkins
@@ -286,6 +293,10 @@ tasks.withType<Detekt>().configureEach {
     // sarif.required.set(true) // SARIF format (https://sarifweb.azurewebsites.net/) integrate with Github Code Scan
     // md.required.set(true) // simple Markdown format
   }
+}
+
+tasks.withType<DetektCreateBaselineTask>().configureEach {
+  jvmTarget = detektJvmTarget
 }
 
 // End detekt configuration

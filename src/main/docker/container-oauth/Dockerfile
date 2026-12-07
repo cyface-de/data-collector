@@ -15,8 +15,9 @@
 # You should have received a copy of the GNU General Public License
 # along with the Cyface Data Collector. If not, see <http://www.gnu.org/licenses/>.
 
-# Use the official JDK Repo for version 11 as target (use slim version to remove all UI stuff, and since we do only need to run software, we just use the JRE).
-FROM eclipse-temurin:17-jre
+# Use the official JRE image of the Java version of the build. The JRE has
+# no UI parts and no development tools, which a server does not need.
+FROM eclipse-temurin:25-jre
 MAINTAINER Cyface GmbH <mail@cyface.de>
 
 # Create user. Unproblematic default id (wikipedia.org/wiki/User_identifier)
@@ -44,8 +45,11 @@ RUN chown user:user entrypoint.sh collector-all.jar
 EXPOSE 8080
 
 # Install tooling required to check for running Mongo Database in entrypoint.sh
+# and curl for the health check in the compose files. The JRE image of Java 25
+# does not contain curl anymore.
 RUN apt update && apt install -y \
-        netcat-openbsd
+        netcat-openbsd \
+        curl
 
 # Run app by non-privileged user.
 USER user
