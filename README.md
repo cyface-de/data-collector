@@ -311,6 +311,12 @@ Commands:
 ./gradlew :clean :build :copyToDockerBuildFolder           # fat JAR and Docker artifacts
 ```
 
+The build compiles and tests with Java 25 (`jvmToolchain(25)`), the Docker
+images run on `eclipse-temurin:25-jre`. The Gradle daemon runs on Java 21
+(`gradle/gradle-daemon-jvm.properties`), since Detekt 1.23 does not run on
+Java 25. For the same reason the Detekt tasks use the JVM target 22. Gradle
+downloads both JDKs if they are missing. Any JDK from 17 on starts `./gradlew`.
+
 The tests use Testcontainers. With Docker 29 or newer, set `JAVA_TOOL_OPTIONS=-Dapi.version=1.44` until Testcontainers is updated.
 
 Code quality rules (Detekt, `config/detekt.yml`, baseline `detekt-baseline.xml`):
