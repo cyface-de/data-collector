@@ -308,6 +308,7 @@ Commands:
 ./gradlew clean test                                       # all tests
 ./gradlew test --tests de.cyface.collector.SomeTestClass   # one test class
 ./gradlew detekt                                           # static analysis
+./gradlew dokkaGenerate                                    # API docs
 ./gradlew :clean :build :copyToDockerBuildFolder           # fat JAR and Docker artifacts
 ```
 
@@ -329,7 +330,10 @@ Code quality rules (Detekt, `config/detekt.yml`):
 ## GitHub Workflows
 
 - `gradle_build.yml` -- builds and tests each push and pull request to `main` and `release-*`. Pull requests from forks are skipped.
+  It also generates the API documentation (`build/dokka/html`).
 - `gradle_publish.yml` -- runs on version tags: publishes the artifacts to GitHub Packages and creates the GitHub release.
+  For a release, but not for a pre-release, it publishes the API
+  documentation to [GitHub Pages](https://cyface-de.github.io/data-collector/).
 
 Rules of the workflows (hardening of CY-6748):
 
@@ -347,6 +351,8 @@ To release a new version:
 * Create an annotated tag with a semantic version (for example `7.10.1`) on the `main` branch. Follow the guidelines from ["Keep a Changelog"](https://keepachangelog.com) in the tag message.
 * Push the tag to GitHub. The workflow `gradle_publish.yml` publishes the artifacts to [GitHub Packages](https://github.com/cyface-de/data-collector/packages).
 * The workflow then creates the GitHub release. The body of the tag message becomes the release notes. A tag with a suffix (for example `7.10.1-beta1`) becomes a pre-release.
+* For a release, the workflow finally publishes the API documentation to
+  [GitHub Pages](https://cyface-de.github.io/data-collector/).
 
 
 ## Publishing artifacts to GitHub Packages manually

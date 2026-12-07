@@ -2,7 +2,7 @@
 #
 # @author Armin Schnabel
 # @since 1.0.0
-# @version 1.2.0
+# @version 1.3.0
 #
 # NOTE: An organization-wide cleanup deletes old versions of the published packages each week.
 # See `.github/workflows/registry_cleanup.yml` in the repository `cyface-de/production`.
@@ -67,3 +67,47 @@ jobs:
           # `gh` reads these variables: the token for the login, the repository which gets the release
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
+
+  documentation:
+    # Publish the API documentation of a release, not of a pre-release, to
+    # GitHub Pages: https://cyface-de.github.io/data-collector/
+    needs: publish
+    if: ${{ !contains(github.ref_name, '-') }}
+    runs-on: ubuntu-26.04
+
+    permissions:
+      contents: read
+      packages: read   # to resolve dependencies from GitHub Packages
+      pages: write     # to deploy to GitHub Pages
+      id-token: write  # to prove the origin of the deployment
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout commit
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'temurin'
+          java-version: 25
+
+      - name: Generate API documentation
+        run: ./gradlew dokkaGenerate
+        env:
+          USERNAME: ${{ github.actor }}
+          PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Upload documentation
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: build/dokka/html
+
+      - name: Deploy documentation to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
