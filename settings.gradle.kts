@@ -23,7 +23,7 @@ plugins {
     // Required to publish Gradle Build Scans from Github Workflow
     id("com.gradle.enterprise") version("3.9")
     // Add to support Gradle 8+ Toolchains
-    id("org.gradle.toolchains.foojay-resolver-convention") version("0.7.0")
+    id("org.gradle.toolchains.foojay-resolver-convention") version("0.10.0")
 }
 
 gradleEnterprise {
