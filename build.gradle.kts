@@ -87,7 +87,7 @@ kotlin {
   jvmToolchain(25)
 }
 
-val vertxVersion = "4.5.35"
+val vertxVersion = "4.5.36"
 val micrometerVersion = "1.12.13"
 val commonsLangVersion = "3.22.0"
 val logbackVersion = "1.6.6"
