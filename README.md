@@ -317,7 +317,7 @@ images run on `eclipse-temurin:25-jre`. The Gradle daemon runs on Java 21
 Java 25. For the same reason the Detekt tasks use the JVM target 22. Gradle
 downloads both JDKs if they are missing. Any JDK from 17 on starts `./gradlew`.
 
-The tests use Testcontainers. With Docker 29 or newer, set `JAVA_TOOL_OPTIONS=-Dapi.version=1.44` until Testcontainers is updated.
+The tests use Testcontainers and need a running Docker.
 
 Code quality rules (Detekt, `config/detekt.yml`):
 

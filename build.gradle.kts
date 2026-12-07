@@ -95,15 +95,16 @@ val gradleWrapperVersion = "9.9.3"
 val googleCloudLibrariesVersion = "26.91.0"
 
 // Versions of testing dependencies
-val junitVersion = "5.14.4"
+val junitVersion = "6.1.3"
 val mockitoVersion = "5.25.0"
+val hamcrestVersion = "3.0"
 @Suppress("SpellCheckingInspection")
 val hamKrestVersion = "1.8.0.1"
-val mockitoKotlinVersion = "4.1.0"
+val mockitoKotlinVersion = "6.4.0"
 val dokkaVersion = "1.9.20"
 val detektVersion = "1.23.8"
 val cyfaceUploaderVersion = "1.7.0"
-val testContainerVersion = "1.21.4"
+val testContainerVersion = "2.0.5"
 val kotlinxVersion = "1.11.0"
 
 tasks.wrapper {
@@ -154,6 +155,7 @@ dependencies {
   // Explicit declaration required, so that the launcher version matches the JUnit version
   testRuntimeOnly("org.junit.platform:junit-platform-launcher")
   testImplementation("org.junit.jupiter:junit-jupiter:$junitVersion")
+  testImplementation("org.hamcrest:hamcrest:$hamcrestVersion")
   testImplementation("com.natpryce:hamkrest:$hamKrestVersion")
   testImplementation(kotlin("reflect")) // Required by hamkrest
   testImplementation(kotlin("test"))
