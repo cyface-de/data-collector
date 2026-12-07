@@ -1,7 +1,7 @@
 # Module collector
 
-![https://vertx.io](https://img.shields.io/badge/vert.x-4.5.25-purple.svg)
-![https://mongodb.com/](https://img.shields.io/badge/mongo-5.0.16-purple.svg)
+![https://vertx.io](https://img.shields.io/badge/vert.x-4.5.36-purple.svg)
+![https://mongodb.com/](https://img.shields.io/badge/mongo-5.0.33-purple.svg)
 ![https://github.com/cyface-de/data-collector/actions](https://github.com/cyface-de/data-collector/actions/workflows/gradle_build.yml/badge.svg)
 
 This application represents the [Cyface](https://cyface.de) data collector software.
