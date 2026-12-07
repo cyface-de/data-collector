@@ -18,11 +18,12 @@
  */
 package de.cyface.collector.auth
 
+import io.vertx.core.Future
 import io.vertx.core.json.JsonObject
 import io.vertx.ext.auth.impl.UserImpl
 import io.vertx.ext.web.Router
-import io.vertx.ext.web.RoutingContext
 import io.vertx.ext.web.handler.AuthenticationHandler
+import io.vertx.ext.web.handler.SimpleAuthenticationHandler
 import java.util.UUID
 
 /**
@@ -33,32 +34,13 @@ import java.util.UUID
  */
 class MockedHandlerBuilder : AuthHandlerBuilder {
 
-    override suspend fun create(apiRouter: Router): AuthenticationHandler {
-        val handler = object : AuthenticationHandler {
-            override fun handle(event: RoutingContext) {
-                val userId = UUID.randomUUID()
-                val accessToken = JsonObject()
-                    .put("preferred_username", "test-user")
-                    .put("sub", userId.toString())
-                val principal = JsonObject().put("access_token", "mocked-token")
-                val attributes = JsonObject().put("accessToken", accessToken)
-                val user = UserImpl(principal, attributes)
-                event.setUser(user)
-
-                // From AuthenticationHandlerImpl.handle @ `authenticate(ctx, authN -> {..})`
-                // event.session()?.regenerateId() - this leads to SessionExpired exception, thus, commented out
-                // proceed with the router
-                if (!event.request().isEnded) {
-                    event.request().resume()
-                }
-                postAuthentication(event)
-            }
-
-            // From AuthenticationHandlerInternal
-            private fun postAuthentication(event: RoutingContext) {
-                event.next()
-            }
+    override suspend fun create(apiRouter: Router): AuthenticationHandler =
+        SimpleAuthenticationHandler.create().authenticate {
+            val accessToken = JsonObject()
+                .put("preferred_username", "test-user")
+                .put("sub", UUID.randomUUID().toString())
+            val principal = JsonObject().put("access_token", "mocked-token")
+            val attributes = JsonObject().put("accessToken", accessToken)
+            Future.succeededFuture(UserImpl(principal, attributes))
         }
-        return handler
-    }
 }

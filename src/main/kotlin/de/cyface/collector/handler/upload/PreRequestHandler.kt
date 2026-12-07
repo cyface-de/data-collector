@@ -93,7 +93,7 @@ class PreRequestHandler(
                         // Bind session to this attachment and mark as "pre-request accepted"
                         uploadable.bindTo(session)
 
-                        val requestUri = URL(request.absoluteURI())
+                        val requestUri = URI(request.absoluteURI()).toURL()
                         val protocol = request.getHeader("X-Forwarded-Proto")
                         val locationUri = locationUri(httpPath, requestUri, protocol, session.id())
 

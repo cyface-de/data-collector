@@ -38,6 +38,7 @@ import io.vertx.ext.web.client.WebClient
 import io.vertx.kotlin.core.json.json
 import io.vertx.kotlin.core.json.obj
 import io.vertx.kotlin.coroutines.coAwait
+import java.net.URI
 import java.net.URL
 import java.nio.file.Path
 import java.util.Locale
@@ -235,7 +236,7 @@ class DataCollectorApi(private val measurementLimit: Long, vertx: Vertx) {
         requireNotNull(location) { "Missing HTTP Location header in pre-request response!" }
         val locationPattern = "http://10\\.0\\.2\\.2:8081/measurements/\\([a-z0-9]{32}\\)/"
         require(location.matches(locationPattern.toRegex())) { "Wrong HTTP Location header on pre-request!" }
-        val locationUrl = URL(location)
+        val locationUrl = URI(location).toURL()
         return locationUrl
     }
 

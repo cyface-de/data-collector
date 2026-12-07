@@ -159,7 +159,10 @@ waitForDependency() {
 startApi() {
   echo
   echo "Starting $SERVICE_NAME at $CYFACE_API_HOST:$CYFACE_API_PORT$CYFACE_API_ENDPOINT"
-  java -Dvertx.cacheDirBase=/tmp/vertx-cache \
+  # Netty 4.1 (Vert.x 4) still uses sun.misc.Unsafe. Allow it explicitly to
+  # avoid the warning of Java 24 and newer.
+  java --sun-misc-unsafe-memory-access=allow \
+      -Dvertx.cacheDirBase=/tmp/vertx-cache \
       -Dlogback.configurationFile=/app/logback.xml \
       -jar $JAR_FILE \
       -conf "$CONFIG" \

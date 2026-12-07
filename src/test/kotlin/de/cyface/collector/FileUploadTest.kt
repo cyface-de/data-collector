@@ -45,7 +45,7 @@ import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.ExtendWith
 import java.io.IOException
-import java.net.URL
+import java.net.URI
 import java.util.UUID
 
 /**
@@ -387,7 +387,10 @@ class FileUploadTest {
      */
     @Test
     fun testUploadWithInvalidSession_returns404(vertx: Vertx) = runTest {
-        val uploadPathWithInvalidSession = URL("http://localhost:8081/measurements/(random78901234567890123456789012)/")
+        val uploadPathWithInvalidSession = URI(
+            "http://localhost:8081/measurements/" +
+                "(random78901234567890123456789012)/"
+        ).toURL()
         val uploadResponse = collectorApi.upload(
             vertx,
             "/test.bin",

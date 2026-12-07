@@ -22,7 +22,7 @@ import io.gitlab.arturbosch.detekt.DetektCreateBaselineTask
 import org.jetbrains.dokka.base.DokkaBase
 import org.jetbrains.dokka.base.DokkaBaseConfiguration
 import org.jetbrains.dokka.gradle.DokkaTask
-import java.net.URL
+import java.net.URI
 
 /**
  * The build gradle file for the Cyface Data Collector.
@@ -48,7 +48,7 @@ plugins {
   id("com.gradleup.shadow").version("9.6.1")
   // Plugin to display the Gradle task graph
   //noinspection SpellCheckingInspection
-  id("org.barfuin.gradle.taskinfo").version("2.2.1")
+  id("org.barfuin.gradle.taskinfo").version("3.1.1")
 
   id("application")
   id("maven-publish")
@@ -184,11 +184,38 @@ tasks.withType<ShadowJar> {
       "Main-Command" to "run",
     ))
   }
+  // Shadow excludes duplicates before its transformers run. Let the service
+  // files and the Kotlin module files of all dependencies reach the
+  // transformers and keep only the first copy of any other file.
+  duplicatesStrategy = DuplicatesStrategy.INCLUDE
   mergeServiceFiles()
+  val transformed = listOf("META-INF/services/**", "META-INF/*.kotlin_module")
+  filesNotMatching(transformed) {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+  }
+}
+
+// Mockito runs as a Java agent in the tests, as Mockito recommends. Newer JDKs
+// do not allow loading agents at runtime anymore.
+val mockitoAgent = configurations.create("mockitoAgent")
+dependencies {
+  mockitoAgent("org.mockito:mockito-core:$mockitoVersion") {
+    isTransitive = false
+  }
 }
 
 tasks.test {
   useJUnitPlatform()
+  jvmArgs(
+    "-javaagent:${mockitoAgent.asPath}",
+    // Mockito appends its classes to the boot class path, which class data
+    // sharing does not support. Turn sharing off instead of a JVM warning.
+    "-Xshare:off",
+    // Testcontainers loads native code through JNA.
+    "--enable-native-access=ALL-UNNAMED",
+    // Netty 4.1 (Vert.x 4) still uses sun.misc.Unsafe.
+    "--sun-misc-unsafe-memory-access=allow",
+  )
   testLogging {
     events("passed", "skipped", "failed")
 
@@ -311,8 +338,15 @@ tasks.withType<DokkaTask>().configureEach {
       includes.from("README.md")
       sourceLink {
         localDirectory.set(file("src/main/kotlin"))
-        remoteUrl.set(URL("https://github.com/cyface-de/data-collector/build/dokka/"))
+        remoteUrl.set(
+          URI("https://github.com/cyface-de/data-collector/build/dokka/")
+            .toURL()
+        )
       }
     }
   }
+}
+
+tasks.withType<JavaCompile>().configureEach {
+  options.compilerArgs.add("-Xlint:deprecation")
 }

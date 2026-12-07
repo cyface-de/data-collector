@@ -18,7 +18,7 @@
 # Use the official JRE image of the Java version of the build. The JRE has
 # no UI parts and no development tools, which a server does not need.
 FROM eclipse-temurin:25-jre
-MAINTAINER Cyface GmbH <mail@cyface.de>
+LABEL org.opencontainers.image.authors="Cyface GmbH <mail@cyface.de>"
 
 # Create user. Unproblematic default id (wikipedia.org/wiki/User_identifier)
 ARG USER_ID=9999
@@ -47,7 +47,7 @@ EXPOSE 8080
 # Install tooling required to check for running Mongo Database in entrypoint.sh
 # and curl for the health check in the compose files. The JRE image of Java 25
 # does not contain curl anymore.
-RUN apt update && apt install -y \
+RUN apt-get update && apt-get install -y \
         netcat-openbsd \
         curl
 
