@@ -202,10 +202,6 @@ class PreRequestHandler(
          * @param sessionId the upload session id to be added to the `Location` header assembled.
          * @return The assembled `Location` `Uri` to be returned to the client
          */
-        @Deprecated(
-            "This requires knowledge about the applications deployment behind a proxy and thus should " +
-                "not be used. Instead make the location header relative and avoid rewriting this URL here."
-        )
         fun locationUri(httpPath: String, requestUri: URL, protocol: String?, sessionId: String): URI {
             // Our current setup forwards https requests to http internally. As the `Location` returned is automatically
             // used by the Google Client API library for the upload request we ensure the original protocol is used.
