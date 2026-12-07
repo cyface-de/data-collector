@@ -89,7 +89,7 @@ kotlin {
 
 val vertxVersion = "4.5.35"
 val micrometerVersion = "1.12.13"
-val commonsLangVersion = "3.21.0"
+val commonsLangVersion = "3.22.0"
 val logbackVersion = "1.6.6"
 val gradleWrapperVersion = "9.9.3"
 val googleCloudLibrariesVersion = "26.91.0"
