@@ -22,7 +22,8 @@ services:
 
   proxy:
     container_name: collector_proxy
-    image: nginx
+    # Same nginx version as in production (stadtradeln-server)
+    image: nginx:1.31.9-alpine
     ports:
       - "8889:80"
     volumes:

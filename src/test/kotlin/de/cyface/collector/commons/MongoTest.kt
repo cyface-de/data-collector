@@ -51,7 +51,8 @@ class MongoTest {
      */
     fun setUpMongoDatabase() {
         this.internalPort = 27017 // Only works with the default internal port
-        this.mongo = GenericContainer("mongo:5.0.16").withExposedPorts(internalPort)
+        this.mongo = GenericContainer("mongo:5.0.33")
+            .withExposedPorts(internalPort)
         mongo!!.start()
     }
 
