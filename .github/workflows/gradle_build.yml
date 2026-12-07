@@ -96,9 +96,10 @@ jobs:
         run: |
           sleep 5
           docker ps
-          # Grep exits with exit code 0 when the API is started and fails with exit code 1 otherwise
-          echo "Try to reach Keycloak at http://localhost:8081/ ..."
-          curl -s http://localhost:8081/ | grep -q "Keycloak" #; echo $?
+          # Keycloak serves the imported realm with the issuer the API expects (RFR-774)
+          echo "Try to reach the realm rfr of Keycloak at http://localhost:8081/ ..."
+          curl -s http://localhost:8081/realms/rfr/.well-known/openid-configuration \
+            | grep -q '"issuer":"http://authentication:8080/realms/rfr"'
           # Grep exits with exit code 0 when the API is started and fails with exit code 1 otherwise
           echo "Try to reach the Collector API at http://localhost:8080/ ..."
           curl -s http://localhost:8080/ | grep -q "Cyface Data Collector" #; echo $?
