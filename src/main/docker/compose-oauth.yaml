@@ -79,7 +79,8 @@ services:
       - mongo
       - authentication
     environment:
-      - CYFACE_OAUTH_SECRET=**********
+      # Secret of the client `collector` in the dev realm
+      - CYFACE_OAUTH_SECRET=dev-secret
       - CYFACE_OAUTH_SITE=http://authentication:8080/realms/{tenant}
       - CYFACE_OAUTH_CALLBACK=http://api:8080/callback
       # Set to `/` or else the openapi listens by default at `/` but the pre-request `response.header.location` points
@@ -93,7 +94,7 @@ services:
   # Keycloak Authentication Server.
   #
   # The realm export hardcodes `frontendUrl=http://authentication:8080`
-  # (see rfr-realm_VERSION_see-keycloak-image-repo.json). This is the
+  # (see keycloak/data/import/rfr-realm.json). This is the
   # original RFR-774 fix and supports the in-Docker API + "thin" external
   # client (postman, Android, iOS, curl) flow:
   #   - The collector API container reaches Keycloak at authentication:8080.
@@ -109,23 +110,25 @@ services:
   # fetch the OIDC discovery doc and validate JWKS -- with hardcoded
   # frontendUrl those URLs point at unreachable-from-host
   # authentication:8080. For SPA-friendly local dev, run the standalone
-  # Keycloak from cyface/keycloak-image (./start-dev.sh) which uses
-  # frontendUrl="" on the radsim realm.
+  # Keycloak of cyface-de/auth-production (docker-compose.dev.yml), which
+  # clears frontendUrl.
   #
-  # The realm JSON is a verbatim copy of the canonical version maintained
-  # in the cyface/keycloak-image repo (data/import/rfr-realm_VERSION.json)
-  # -- edit there first, re-sync here. The full RFR-774 explanation lives
-  # in cyface/keycloak-image/docker-compose.dev.yml.
+  # The realm JSON and the themes are verbatim copies from the repository
+  # cyface-de/auth-production: dev/realms/rfr-realm.json (generated with
+  # `scripts/realms.sh dev`) and keycloak/themes/{rfr,ios-app}. Change them
+  # there first and copy them here. The full RFR-774 explanation lives in
+  # auth-production/docker-compose.dev.yml. Keep the Keycloak version in
+  # line with auth-production.
   authentication:
     container_name: collector_authentication
-    image: quay.io/keycloak/keycloak:22.0.5
+    image: quay.io/keycloak/keycloak:26.8.2-3
     ports:
       - "127.0.0.1:8081:8080"
     networks:
       - authentication
     environment:
-      - KEYCLOAK_ADMIN=admin
-      - KEYCLOAK_ADMIN_PASSWORD=admin
+      - KC_BOOTSTRAP_ADMIN_USERNAME=admin
+      - KC_BOOTSTRAP_ADMIN_PASSWORD=admin
     command: start-dev --import-realm
     volumes:
       - ./keycloak/providers:/opt/keycloak/providers
@@ -137,7 +140,7 @@ services:
   # Fake SMTP server that captures every outgoing email and exposes a web UI.
   # Inspect mails at http://localhost:8025 (subject, from, to, body, HTML).
   # Keycloak is configured to deliver mail to mailpit:1025 via the realm's
-  # smtpServer block (see keycloak/data/import/rfr-realm_VERSION_see-keycloak-image-repo.json).
+  # smtpServer block (see keycloak/data/import/rfr-realm.json).
   mailpit:
     container_name: collector_mailpit
     image: axllent/mailpit:v1.34.1
