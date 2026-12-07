@@ -57,6 +57,7 @@ import org.mockito.kotlin.mock
 import org.slf4j.LoggerFactory
 import java.io.File
 import java.io.FileInputStream
+import java.net.URI
 import java.net.URL
 import java.util.Locale
 import java.util.UUID
@@ -179,7 +180,8 @@ class UploadPictureIT {
                             assertEquals(200, response.statusCode())
                         }
                         // On Success make the actual upload request
-                        val uploadLocation = URL(response.headers()["Location"])
+                        val uploadLocation =
+                            URI(response.headers()["Location"]).toURL()
                         val uploadResponseFuture = onPreRequestSuccessful(
                             webClient,
                             uploadLocation,

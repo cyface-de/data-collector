@@ -319,7 +319,7 @@ downloads both JDKs if they are missing. Any JDK from 17 on starts `./gradlew`.
 
 The tests use Testcontainers. With Docker 29 or newer, set `JAVA_TOOL_OPTIONS=-Dapi.version=1.44` until Testcontainers is updated.
 
-Code quality rules (Detekt, `config/detekt.yml`, baseline `detekt-baseline.xml`):
+Code quality rules (Detekt, `config/detekt.yml`):
 
 - Line length: 120 characters at most
 - Cyclomatic complexity: 15 at most

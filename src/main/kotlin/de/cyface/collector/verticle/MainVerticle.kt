@@ -36,7 +36,7 @@ import io.vertx.kotlin.core.json.get
 import org.slf4j.Logger
 import org.slf4j.LoggerFactory
 import java.io.IOException
-import java.net.URL
+import java.net.URI
 import java.nio.file.Path
 
 /**
@@ -135,7 +135,7 @@ class MainVerticle : AbstractVerticle() {
                 .setTenant(config.authConfig.getString("tenant"))
             OAuth2HandlerBuilder(
                 vertx,
-                URL(config.authConfig.getString("callback")),
+                URI(config.authConfig.getString("callback")).toURL(),
                 options
             )
         }

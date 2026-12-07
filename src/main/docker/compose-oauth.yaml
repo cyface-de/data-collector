@@ -60,6 +60,8 @@ services:
     container_name: collector_api
     build: container-oauth
     image: data-collector:0.0.0
+    # Always build the image locally, never try to pull it from a registry.
+    pull_policy: build
     ports:
       # Binds to localhost by default. Set API_BIND_ADDRESS=0.0.0.0 in .env
       # to expose to LAN (see .env.template).

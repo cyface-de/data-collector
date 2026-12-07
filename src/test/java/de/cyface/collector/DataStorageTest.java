@@ -28,7 +28,6 @@ import io.vertx.ext.mongo.GridFsUploadOptions;
 import io.vertx.ext.mongo.MongoClient;
 import io.vertx.junit5.VertxExtension;
 import io.vertx.junit5.VertxTestContext;
-import org.apache.commons.lang3.Validate;
 import org.bson.types.ObjectId;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -41,6 +40,7 @@ import org.slf4j.LoggerFactory;
 import java.net.URISyntaxException;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Objects;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
@@ -118,7 +118,8 @@ public final class DataStorageTest {
         client.createDefaultGridFsBucketService();
 
         final var gridFsBucketCreationFuture = client.createDefaultGridFsBucketService();
-        final var file = Validate.notNull(this.getClass().getResource("/iphone-neu.ccyf"));
+        final var file = Objects.requireNonNull(
+                this.getClass().getResource("/iphone-neu.ccyf"));
         final var uploads = List.of(Path.of(file.toURI()));
 
         gridFsBucketCreationFuture.onSuccess(gridFsClient -> {
