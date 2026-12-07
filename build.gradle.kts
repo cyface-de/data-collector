@@ -19,9 +19,6 @@
 import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
 import io.gitlab.arturbosch.detekt.Detekt
 import io.gitlab.arturbosch.detekt.DetektCreateBaselineTask
-import org.jetbrains.dokka.base.DokkaBase
-import org.jetbrains.dokka.base.DokkaBaseConfiguration
-import org.jetbrains.dokka.gradle.DokkaTask
 import java.net.URI
 
 /**
@@ -30,17 +27,6 @@ import java.net.URI
  * @author Klemens Muthmann
  * @author Armin Schnabel
  */
-buildscript {
-  repositories {
-    mavenCentral()
-  }
-  dependencies {
-    // This is required to configure the dokka base plugin to include images.
-    // classpath("<plugin coordinates>:<plugin version>")
-    classpath("org.jetbrains.dokka:dokka-base:1.9.20")
-  }
-}
-
 plugins {
   id("idea")
   // Plugin to create executable jars
@@ -57,7 +43,7 @@ plugins {
   // For static code checks
   id("io.gitlab.arturbosch.detekt").version("1.23.8")
   // For Generation of Documentation
-  id("org.jetbrains.dokka").version("1.9.20")
+  id("org.jetbrains.dokka").version("2.3.0")
 }
 // Vert.x Gradle redeploy on file changes, see https://github.com/vert-x3/vertx-examples/tree/master/gradle-redeploy
 application {
@@ -101,7 +87,7 @@ val hamcrestVersion = "3.0"
 @Suppress("SpellCheckingInspection")
 val hamKrestVersion = "1.8.0.1"
 val mockitoKotlinVersion = "6.4.0"
-val dokkaVersion = "1.9.20"
+val dokkaVersion = "2.3.0"
 val detektVersion = "1.23.8"
 val cyfaceUploaderVersion = "1.7.0"
 val testContainerVersion = "2.0.5"
@@ -170,8 +156,7 @@ dependencies {
   testImplementation("org.testcontainers:testcontainers:$testContainerVersion")
 
   // Required to create inline documentation
-  dokkaHtmlPlugin("org.jetbrains.dokka:kotlin-as-java-plugin:$dokkaVersion")
-  dokkaHtmlPlugin("org.jetbrains.dokka:dokka-base:$dokkaVersion")
+  dokkaPlugin("org.jetbrains.dokka:kotlin-as-java-plugin:$dokkaVersion")
 
   // Required for Linting
   detektPlugins("io.gitlab.arturbosch.detekt:detekt-formatting:$detektVersion")
@@ -329,22 +314,24 @@ tasks.withType<DetektCreateBaselineTask>().configureEach {
 
 // End detekt configuration
 
-tasks.withType<DokkaTask>().configureEach {
-  outputDirectory.set(file("doc/"))
-  pluginConfiguration<DokkaBase, DokkaBaseConfiguration> {
-    customAssets = listOf(file("doc/storage-service.png"))
+// API documentation in build/dokka/html (`./gradlew dokkaGenerate`). The
+// workflow gradle_publish.yml publishes it to GitHub Pages.
+dokka {
+  dokkaPublications.html {
+    moduleName.set("collector")
   }
-  dokkaSourceSets {
-    named("main") {
-      includes.from("README.md")
-      sourceLink {
-        localDirectory.set(file("src/main/kotlin"))
-        remoteUrl.set(
-          URI("https://github.com/cyface-de/data-collector/build/dokka/")
-            .toURL()
-        )
-      }
+  dokkaSourceSets.main {
+    includes.from("README.md")
+    sourceLink {
+      localDirectory.set(file("src/main/kotlin"))
+      remoteUrl(
+        "https://github.com/cyface-de/data-collector/tree/main/src/main/kotlin"
+      )
+      remoteLineSuffix.set("#L")
     }
+  }
+  pluginsConfiguration.html {
+    customAssets.from("doc/storage-service.png")
   }
 }
 

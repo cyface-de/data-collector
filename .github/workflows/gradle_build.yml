@@ -50,15 +50,12 @@ jobs:
           USERNAME: ${{ github.actor }}
           PASSWORD: ${{ secrets.GITHUB_TOKEN }}
 
-      # This following fails with an OOM.
-      # A fix is worked on:
-      # https://github.com/Kotlin/dokka/pull/2678
-      #
-      # - name: Create Inline Documentation
-      #   run: ./gradlew dokkaHtml
-      #   env:
-      #     USERNAME: ${{ github.actor }}
-      #     PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+      # The release workflow publishes this documentation to GitHub Pages
+      - name: Generate API documentation
+        run: ./gradlew dokkaGenerate
+        env:
+          USERNAME: ${{ github.actor }}
+          PASSWORD: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build and start Docker dev environment
         run: |
