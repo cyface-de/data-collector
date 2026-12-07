@@ -304,7 +304,6 @@ detekt {
   buildUponDefaultConfig = true // preconfigure defaults
   allRules = false // activate all available (even unstable) rules.
   config.from(files("$projectDir/config/detekt.yml")) // point to custom config, overwriting default behavior
-  baseline = file("$projectDir/config/baseline.xml") // a way of suppressing issues before introducing detekt
 }
 
 // Detekt 1.23 knows JVM targets up to 22 only. The value just sets up the
