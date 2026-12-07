@@ -94,7 +94,7 @@ val gradleWrapperVersion = "8.14.6"
 val googleCloudLibrariesVersion = "26.91.0"
 
 // Versions of testing dependencies
-val junitVersion = "5.14.4"
+val junitVersion = "5.14.5"
 val mockitoVersion = "5.24.0"
 @Suppress("SpellCheckingInspection")
 val hamKrestVersion = "1.8.0.1"
