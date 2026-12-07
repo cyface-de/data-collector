@@ -261,19 +261,27 @@ In the Docker development environment, all containers communicate through the in
 
 Tokens issued to a client outside this network won't be valid within the network due to a mismatch in the issuer encoded into the token.
 For instance, it might use "localhost:8081" instead of the expected "authentication:8080" when requesting a token from outside.
-The `rfr` realm, which is initialized in this setup from `./src/main/docker/keycloak/data/import/rfr-realm_<version>_see-keycloak-image-repo.json` (a copy of the realm in the repository `keycloak-image`), addresses
-this problem by setting the "frontendUrl" to "http://authentication:8080". If you add more realms, ensure you do the same. 
+The `rfr` realm addresses this problem by setting the "frontendUrl" to
+"http://authentication:8080". If you add more realms, ensure you do the same.
+Keycloak imports the realm from
+`./src/main/docker/keycloak/data/import/rfr-realm.json`. This file and the
+themes in `./src/main/docker/keycloak/themes` are copies from the repository
+[auth-production](https://github.com/cyface-de/auth-production)
+(`dev/realms/rfr-realm.json` and `keycloak/themes`). Change them there first.
 
-To obtain an authentication token from outside the Docker network, you can use the following command:
-```
-$ curl -d 'scope=openid' -d 'client_id=ios-app' -d 'username=test@cyface.de' -d 'password=test' -d 'grant_type=password' 'http://localhost:8081/realms/rfr/protocol/openid-connect/token'
-```
+Keycloak keeps its database in `./src/main/docker/keycloak/data/h2`. After an
+update of Keycloak or of the realm, delete this folder. Otherwise Keycloak
+does not start or keeps the old realm.
 
-The output will look similar to this (tokens shortened):
-```
-{"access_token":"eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJDSnNhZ0ZnbGNGRnpDWTU1Z3ZYb2xhMnRMWFlDMzNDQmtUU05tMU1DbkdnIn0...","expires_in":300,"refresh_expires_in":86313600,"refresh_token":"eyJhbGciOiJIUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJlMDEwYzQ2NS04YTRjLTQ3NzItODY2MS01NThkNWZhNGZmYTEifQ...","token_type":"Bearer","session_state":"a5fe6a2c-a402-4ae3-ad51-c359d911e7da","scope":"profile email"}
-```
-From this it is possible to copy the access token and start the upload process.
+You cannot obtain a token for the collector from outside the Docker network
+in this setup. The realm allows the password grant only for `test-client`, and
+its tokens do not carry the audience `collector`, which Keycloak requires for
+the token introspection of the collector. The app clients (`ios-app`,
+`android-app`) carry this audience, but log in through a browser, which cannot
+reach `authentication:8080` from the host.
+
+For manual uploads with a token, use the JWT setup (`compose-jwt.yaml`)
+with a key pair of your own (see `CYFACE_JWKS` in "Running from Docker").
 
 ## Architecture
 
