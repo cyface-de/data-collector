@@ -58,7 +58,9 @@ class MongoDatabase(private val mongoClient: MongoClient, private val collection
         metaData: UploadMetaData
     ): Future<String> {
         val document = databaseFormat(metaData)
+        // Mongo returns no identifier if the document had one already.
         return mongoClient.insert(collectionName, document)
+            .map { id -> id ?: document.getValue(ID_FIELD).toString() }
     }
 
     /**
@@ -269,5 +271,10 @@ class MongoDatabase(private val mongoClient: MongoClient, private val collection
          * The field name for the database entry which contains the user id.
          */
         private const val USER_ID_DATABASE_FIELD = "userId"
+
+        /**
+         * The field name of the Mongo document identifier.
+         */
+        private const val ID_FIELD = "_id"
     }
 }

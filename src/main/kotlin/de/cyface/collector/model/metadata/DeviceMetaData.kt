@@ -44,8 +44,8 @@ data class DeviceMetaData(
     )
 
     constructor(headers: MultiMap) : this(
-        headers.get(FormAttributes.OS_VERSION.value),
-        headers.get(FormAttributes.DEVICE_TYPE.value)
+        headers.requireField(FormAttributes.OS_VERSION),
+        headers.requireField(FormAttributes.DEVICE_TYPE)
     )
 
     init {

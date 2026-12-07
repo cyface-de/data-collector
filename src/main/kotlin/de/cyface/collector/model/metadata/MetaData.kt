@@ -18,6 +18,8 @@
  */
 package de.cyface.collector.model.metadata
 
+import de.cyface.collector.model.FormAttributes
+import io.vertx.core.MultiMap
 import io.vertx.core.json.JsonObject
 
 /**
@@ -39,3 +41,15 @@ interface MetaData {
         const val MAX_GENERIC_METADATA_FIELD_LENGTH = 30
     }
 }
+
+/**
+ * Reads a mandatory metadata field from the request headers.
+ *
+ * @param attribute The metadata field to read.
+ * @return The value of the field.
+ * @throws IllegalArgumentException If the headers miss the field.
+ */
+fun MultiMap.requireField(attribute: FormAttributes): String =
+    requireNotNull(get(attribute.value)) {
+        "Data incomplete ${attribute.value} was missing!"
+    }

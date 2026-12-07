@@ -80,7 +80,7 @@ class UploadHandler(
     }
 
     override fun handle(ctx: RoutingContext) {
-        val session = ctx.session()
+        val session = ctx.requireSession()
         try {
             logger.info("Received new upload request.")
             val request = ctx.request()

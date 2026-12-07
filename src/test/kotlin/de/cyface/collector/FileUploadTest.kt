@@ -351,7 +351,10 @@ class FileUploadTest {
             mongoTest.clientConfiguration(),
             mongoTest.clientConfiguration().getString("data_source_name")
         )
-        val result = mongoClient.findOne("fs.files", JsonObject(), JsonObject()).coAwait()
+        val result = mongoClient
+            .findOne("fs.files", JsonObject(), JsonObject())
+            .coAwait()
+        checkNotNull(result) { "GridFS stores no file." }
         assertThat(result.getString("filename").length, `is`(36))
         assertThat(result.getLong("length"), `is`(equalTo(4L)))
         assertThat(result.getJsonObject("uploadDate").containsKey("\$date"), `is`(equalTo(true)))

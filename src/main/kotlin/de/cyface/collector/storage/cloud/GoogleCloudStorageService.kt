@@ -198,7 +198,7 @@ class GoogleCloudStorageService(
                 val cloud = cloudStorageFactory.create(uploadIdentifier)
                 cloud.bytesUploaded()
             }
-        )
+        ).map { checkNotNull(it) { "No byte count for $uploadIdentifier." } }
     }
 
     override fun clean(uploadIdentifier: UUID): Future<Void> {
@@ -206,9 +206,8 @@ class GoogleCloudStorageService(
             Callable {
                 val cloud = cloudStorageFactory.create(uploadIdentifier)
                 cloud.delete()
-                return@Callable null
             }
-        )
+        ).mapEmpty()
     }
 
     override fun startPeriodicCleaningOfTempData(

@@ -51,7 +51,7 @@ plugins {
 
   id("application")
   id("maven-publish")
-  kotlin("jvm").version("2.4.21")
+  kotlin("jvm").version("2.5.0")
 
   // For static code checks
   id("io.gitlab.arturbosch.detekt").version("1.23.8")
