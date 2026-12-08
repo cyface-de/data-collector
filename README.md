@@ -66,6 +66,11 @@ The Cyface Data Collector supports two authentication methods:
 * **JWT** (`auth.type` = `jwt`): the collector validates the tokens against a set of JSON Web Keys (`auth.jwks`).
 * **OAuth** (`auth.type` = `oauth`, the default): the collector uses a Keycloak or other OIDC provider (`auth.site`, `auth.tenant`, `auth.client`, `auth.secret`).
 
+With both methods the access token needs the claim `sub` (a UUID) and a
+username. The collector reads the username from `preferred_username`
+(Keycloak) or, if the token has none, from `username` (for example the
+tokens of the external auth servers in the JWT setup).
+
 #### Running from Docker
 
 Decide if you need JWT or OAuth Authentication.

@@ -32,6 +32,10 @@ import java.util.UUID
  * Reads user identity from the JWT access token that was already decoded by the auth handler.
  * Requires the token's `aud` claim to include the backend's configured client ID so that
  * local JWT validation succeeds.
+ *
+ * The username comes from `preferred_username` (Keycloak) or, if the token
+ * has none, from `username`. The external auth servers of the JWT setup
+ * (for example the partners of STADTRADELN) issue tokens with `username`.
  */
 class AuthorizationHandler : Handler<RoutingContext> {
     override fun handle(context: RoutingContext) {
@@ -40,8 +44,11 @@ class AuthorizationHandler : Handler<RoutingContext> {
 
             val claims = context.user()?.attributes()?.getJsonObject("accessToken")
                 ?: throw MissingClaim("Missing decoded access token (JWT audience validation may have failed)")
-            val username = claims.getString("preferred_username")
-                ?: throw MissingClaim("Missing preferred_username in access token")
+            val username = claims.getString(PREFERRED_USERNAME_CLAIM)
+                ?: claims.getString(USERNAME_CLAIM)
+                ?: throw MissingClaim(
+                    "Missing $PREFERRED_USERNAME_CLAIM or $USERNAME_CLAIM in access token"
+                )
             val uuid = claims.getString("sub")
                 ?: throw MissingClaim("Missing sub in access token")
             val user = User(UUID.fromString(uuid), username)
@@ -61,6 +68,16 @@ class AuthorizationHandler : Handler<RoutingContext> {
     private class MissingClaim(message: String) : IllegalStateException(message)
 
     companion object {
+        /**
+         * The claim with the username in tokens of Keycloak.
+         */
+        private const val PREFERRED_USERNAME_CLAIM = "preferred_username"
+
+        /**
+         * The claim with the username in tokens of other auth servers.
+         */
+        private const val USERNAME_CLAIM = "username"
+
         /**
          * The logger for objects of this class. You can change its configuration by adapting the values in
          * <code>src/main/resources/logback.xml</code>.
