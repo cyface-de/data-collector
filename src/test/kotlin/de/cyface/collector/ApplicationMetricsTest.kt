@@ -33,6 +33,7 @@ import java.net.URI
 import java.net.http.HttpClient
 import java.net.http.HttpRequest
 import java.net.http.HttpResponse
+import java.net.http.HttpResponse.BodyHandlers
 import java.util.concurrent.TimeUnit
 
 /**
@@ -83,7 +84,7 @@ class ApplicationMetricsTest {
         var lastError: IOException? = null
         repeat(SCRAPE_ATTEMPTS) {
             try {
-                return client.send(request, HttpResponse.BodyHandlers.ofString())
+                return client.send(request, BodyHandlers.ofString())
             } catch (e: IOException) {
                 lastError = e
                 Thread.sleep(SCRAPE_DELAY_MILLIS)
