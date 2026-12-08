@@ -7,7 +7,10 @@
 
 [versions]
 vertx = "4.5.36"
-micrometer = "1.18.0"
+# Vert.x 4 needs the Prometheus registry of Micrometer 1.12. From 1.13 on,
+# the collector does not start with metrics enabled (NoClassDefFoundError).
+# renovate.json keeps it below 1.13 until Vert.x 5 (STAD-980).
+micrometer = "1.12.13"
 logback = "1.6.8"
 google-cloud-libraries = "26.95.0"
 commons-lang = "3.22.0"
