@@ -320,6 +320,13 @@ Commands:
 ./gradlew :clean :build :copyToDockerBuildFolder           # fat JAR and Docker artifacts
 ```
 
+The versions of the dependencies and of the build plugins are in the
+version catalog `gradle/libs.versions.toml`. `build.gradle.kts` refers to
+them as `libs.<alias>` and `libs.plugins.<alias>`. Two kinds of versions are
+not in the catalog: the Gradle version
+(`gradle/wrapper/gradle-wrapper.properties`) and the plugins of
+`settings.gradle.kts`, since the settings script cannot use the catalog.
+
 The build compiles and tests with Java 25 (`jvmToolchain(25)`), the Docker
 images run on `eclipse-temurin:25-jre`. The Gradle daemon runs on Java 21
 (`gradle/gradle-daemon-jvm.properties`), since Detekt 1.23 does not run on
