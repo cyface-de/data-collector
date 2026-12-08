@@ -327,6 +327,11 @@ not in the catalog: the Gradle version
 (`gradle/wrapper/gradle-wrapper.properties`) and the plugins of
 `settings.gradle.kts`, since the settings script cannot use the catalog.
 
+Micrometer stays on 1.12, since Vert.x 4 needs its Prometheus registry.
+With Micrometer 1.13 or later the collector does not start with
+`metrics.enabled`. A rule in `renovate.json` holds the version back until
+the update to Vert.x 5. `ApplicationMetricsTest` covers this.
+
 The build compiles and tests with Java 25 (`jvmToolchain(25)`), the Docker
 images run on `eclipse-temurin:25-jre`. The Gradle daemon runs on Java 21
 (`gradle/gradle-daemon-jvm.properties`), since Detekt 1.23 does not run on
