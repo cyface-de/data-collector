@@ -31,19 +31,19 @@ plugins {
   id("idea")
   // Plugin to create executable jars
   //noinspection SpellCheckingInspection
-  id("com.gradleup.shadow").version("9.6.1")
+  alias(libs.plugins.shadow)
   // Plugin to display the Gradle task graph
   //noinspection SpellCheckingInspection
-  id("org.barfuin.gradle.taskinfo").version("3.1.1")
+  alias(libs.plugins.taskinfo)
 
   id("application")
   id("maven-publish")
-  kotlin("jvm").version("2.5.0")
+  alias(libs.plugins.kotlin.jvm)
 
   // For static code checks
-  id("io.gitlab.arturbosch.detekt").version("1.23.8")
+  alias(libs.plugins.detekt)
   // For Generation of Documentation
-  id("org.jetbrains.dokka").version("2.3.0")
+  alias(libs.plugins.dokka)
 }
 // Vert.x Gradle redeploy on file changes, see https://github.com/vert-x3/vertx-examples/tree/master/gradle-redeploy
 application {
@@ -73,94 +73,75 @@ kotlin {
   jvmToolchain(25)
 }
 
-val vertxVersion = "4.5.36"
-val micrometerVersion = "1.18.0"
-val commonsLangVersion = "3.22.0"
-val logbackVersion = "1.6.8"
-val gradleWrapperVersion = "9.9.3"
-val googleCloudLibrariesVersion = "26.95.0"
-
-// Versions of testing dependencies
-val junitVersion = "6.1.3"
-val mockitoVersion = "5.25.0"
-val hamcrestVersion = "3.0"
-@Suppress("SpellCheckingInspection")
-val hamKrestVersion = "1.8.0.1"
-val mockitoKotlinVersion = "6.4.0"
-val dokkaVersion = "2.3.0"
-val detektVersion = "1.23.8"
-val cyfaceUploaderVersion = "1.7.0"
-val testContainerVersion = "2.0.5"
-val kotlinxVersion = "1.11.0"
-
+// The Gradle version is in gradle/wrapper/gradle-wrapper.properties.
 tasks.wrapper {
-  gradleVersion = gradleWrapperVersion
   distributionType = Wrapper.DistributionType.ALL
 }
 
 dependencies {
   // Vertx Framework
-  implementation("io.vertx:vertx-web:$vertxVersion")
-  implementation("io.vertx:vertx-mongo-client:$vertxVersion")
-  implementation("io.vertx:vertx-reactive-streams:$vertxVersion")
+  implementation(libs.vertx.web)
+  implementation(libs.vertx.mongo.client)
+  implementation(libs.vertx.reactive.streams)
 
   // Kotlin Support
-  implementation("io.vertx:vertx-core:$vertxVersion")
+  implementation(libs.vertx.core)
   // Kotlin 2.4 needs the annotations (for example `@Nullable`), which Vert.x declares as optional
-  compileOnly("io.vertx:vertx-codegen:$vertxVersion")
-  testCompileOnly("io.vertx:vertx-codegen:$vertxVersion")
-  implementation("io.vertx:vertx-lang-kotlin:$vertxVersion")
-  implementation("io.vertx:vertx-lang-kotlin-coroutines:$vertxVersion")
+  compileOnly(libs.vertx.codegen)
+  testCompileOnly(libs.vertx.codegen)
+  implementation(libs.vertx.lang.kotlin)
+  implementation(libs.vertx.lang.kotlin.coroutines)
   implementation(kotlin("stdlib-jdk8"))
 
   // Authentication
-  implementation("io.vertx:vertx-auth-common:$vertxVersion")
-  implementation("io.vertx:vertx-auth-mongo:$vertxVersion")
-  implementation("io.vertx:vertx-auth-oauth2:$vertxVersion")
-  implementation("io.vertx:vertx-auth-jwt:$vertxVersion")
+  implementation(libs.vertx.auth.common)
+  implementation(libs.vertx.auth.mongo)
+  implementation(libs.vertx.auth.oauth2)
+  implementation(libs.vertx.auth.jwt)
 
   // Monitoring + Metrics
-  implementation("io.vertx:vertx-micrometer-metrics:$vertxVersion")
-  implementation("io.micrometer:micrometer-registry-prometheus:$micrometerVersion")
+  implementation(libs.vertx.micrometer.metrics)
+  implementation(libs.micrometer.registry.prometheus)
 
   // Logging
-  implementation("ch.qos.logback:logback-classic:$logbackVersion")
-  implementation("ch.qos.logback:logback-core:$logbackVersion")
+  implementation(libs.logback.classic)
+  implementation(libs.logback.core)
 
   // Google Cloud Storage
-  implementation(platform("com.google.cloud:libraries-bom:$googleCloudLibrariesVersion"))
-  implementation("com.google.cloud:google-cloud-storage")
+  implementation(platform(libs.google.cloud.libraries.bom))
+  implementation(libs.google.cloud.storage)
 
   // Utility
-  implementation("org.apache.commons:commons-lang3:$commonsLangVersion") // Using Validate
+  implementation(libs.commons.lang3) // Using Validate
 
   // Testing Dependencies
-  testImplementation(platform("org.junit:junit-bom:$junitVersion"))
-  testImplementation("org.junit.jupiter:junit-jupiter-params")  // Required for parameterized tests
-  testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine")
+  testImplementation(platform(libs.junit.bom))
+  // Required for parameterized tests
+  testImplementation(libs.junit.jupiter.params)
+  testRuntimeOnly(libs.junit.jupiter.engine)
   // Explicit declaration required, so that the launcher version matches the JUnit version
-  testRuntimeOnly("org.junit.platform:junit-platform-launcher")
-  testImplementation("org.junit.jupiter:junit-jupiter:$junitVersion")
-  testImplementation("org.hamcrest:hamcrest:$hamcrestVersion")
-  testImplementation("com.natpryce:hamkrest:$hamKrestVersion")
+  testRuntimeOnly(libs.junit.platform.launcher)
+  testImplementation(libs.junit.jupiter)
+  testImplementation(libs.hamcrest)
+  testImplementation(libs.hamkrest)
   testImplementation(kotlin("reflect")) // Required by hamkrest
   testImplementation(kotlin("test"))
-  testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:$kotlinxVersion")
-  testImplementation("org.mockito:mockito-core:$mockitoVersion")
-  testImplementation("org.mockito:mockito-junit-jupiter:$mockitoVersion")
-  testImplementation("org.mockito.kotlin:mockito-kotlin:$mockitoKotlinVersion")
+  testImplementation(libs.kotlinx.coroutines.test)
+  testImplementation(libs.mockito.core)
+  testImplementation(libs.mockito.junit.jupiter)
+  testImplementation(libs.mockito.kotlin)
 
-  testImplementation("io.vertx:vertx-junit5:$vertxVersion")
-  testImplementation("io.vertx:vertx-web-client:$vertxVersion")
-  testImplementation("de.cyface:uploader:$cyfaceUploaderVersion")
-  testImplementation("org.testcontainers:testcontainers:$testContainerVersion")
+  testImplementation(libs.vertx.junit5)
+  testImplementation(libs.vertx.web.client)
+  testImplementation(libs.cyface.uploader)
+  testImplementation(libs.testcontainers)
 
   // Required to create inline documentation
-  dokkaPlugin("org.jetbrains.dokka:kotlin-as-java-plugin:$dokkaVersion")
+  dokkaPlugin(libs.dokka.kotlinAsJava)
 
   // Required for Linting
-  detektPlugins("io.gitlab.arturbosch.detekt:detekt-formatting:$detektVersion")
-  detektPlugins("io.gitlab.arturbosch.detekt:detekt-rules-libraries:$detektVersion")
+  detektPlugins(libs.detekt.formatting)
+  detektPlugins(libs.detekt.rules.libraries)
 }
 
 tasks.withType<ShadowJar> {
@@ -186,7 +167,7 @@ tasks.withType<ShadowJar> {
 // do not allow loading agents at runtime anymore.
 val mockitoAgent = configurations.create("mockitoAgent")
 dependencies {
-  mockitoAgent("org.mockito:mockito-core:$mockitoVersion") {
+  mockitoAgent(libs.mockito.core) {
     isTransitive = false
   }
 }

@@ -1,0 +1,183 @@
+# Versions of the dependencies and build plugins of the Cyface Data Collector.
+#
+# Not in this catalog:
+# - The Gradle version: gradle/wrapper/gradle-wrapper.properties
+# - The plugins of settings.gradle.kts (Develocity, foojay), since the
+#   settings script cannot use the catalog.
+
+[versions]
+vertx = "4.5.36"
+micrometer = "1.18.0"
+logback = "1.6.8"
+google-cloud-libraries = "26.95.0"
+commons-lang = "3.22.0"
+
+# Testing
+junit = "6.1.3"
+hamcrest = "3.0"
+hamkrest = "1.8.0.1"
+kotlinx-coroutines = "1.11.0"
+mockito = "5.25.0"
+mockito-kotlin = "6.4.0"
+cyface-uploader = "1.7.0"
+testcontainers = "2.0.5"
+
+# Build plugins
+kotlin = "2.5.0"
+shadow = "9.6.1"
+taskinfo = "3.1.1"
+detekt = "1.23.8"
+dokka = "2.3.0"
+
+# One table per library, since the inline form does not fit into 80 columns.
+
+# Vert.x
+[libraries.vertx-core]
+module = "io.vertx:vertx-core"
+version.ref = "vertx"
+
+[libraries.vertx-web]
+module = "io.vertx:vertx-web"
+version.ref = "vertx"
+
+[libraries.vertx-mongo-client]
+module = "io.vertx:vertx-mongo-client"
+version.ref = "vertx"
+
+[libraries.vertx-reactive-streams]
+module = "io.vertx:vertx-reactive-streams"
+version.ref = "vertx"
+
+[libraries.vertx-codegen]
+module = "io.vertx:vertx-codegen"
+version.ref = "vertx"
+
+[libraries.vertx-lang-kotlin]
+module = "io.vertx:vertx-lang-kotlin"
+version.ref = "vertx"
+
+[libraries.vertx-lang-kotlin-coroutines]
+module = "io.vertx:vertx-lang-kotlin-coroutines"
+version.ref = "vertx"
+
+[libraries.vertx-auth-common]
+module = "io.vertx:vertx-auth-common"
+version.ref = "vertx"
+
+[libraries.vertx-auth-mongo]
+module = "io.vertx:vertx-auth-mongo"
+version.ref = "vertx"
+
+[libraries.vertx-auth-oauth2]
+module = "io.vertx:vertx-auth-oauth2"
+version.ref = "vertx"
+
+[libraries.vertx-auth-jwt]
+module = "io.vertx:vertx-auth-jwt"
+version.ref = "vertx"
+
+[libraries.vertx-micrometer-metrics]
+module = "io.vertx:vertx-micrometer-metrics"
+version.ref = "vertx"
+
+[libraries.vertx-junit5]
+module = "io.vertx:vertx-junit5"
+version.ref = "vertx"
+
+[libraries.vertx-web-client]
+module = "io.vertx:vertx-web-client"
+version.ref = "vertx"
+
+# Monitoring, logging, storage and utilities
+[libraries.micrometer-registry-prometheus]
+module = "io.micrometer:micrometer-registry-prometheus"
+version.ref = "micrometer"
+
+[libraries.logback-classic]
+module = "ch.qos.logback:logback-classic"
+version.ref = "logback"
+
+[libraries.logback-core]
+module = "ch.qos.logback:logback-core"
+version.ref = "logback"
+
+[libraries.google-cloud-libraries-bom]
+module = "com.google.cloud:libraries-bom"
+version.ref = "google-cloud-libraries"
+
+# Version from google-cloud-libraries-bom
+[libraries.google-cloud-storage]
+module = "com.google.cloud:google-cloud-storage"
+
+[libraries.commons-lang3]
+module = "org.apache.commons:commons-lang3"
+version.ref = "commons-lang"
+
+# Testing
+[libraries.junit-bom]
+module = "org.junit:junit-bom"
+version.ref = "junit"
+
+# Versions from junit-bom
+[libraries.junit-jupiter]
+module = "org.junit.jupiter:junit-jupiter"
+
+[libraries.junit-jupiter-params]
+module = "org.junit.jupiter:junit-jupiter-params"
+
+[libraries.junit-jupiter-engine]
+module = "org.junit.jupiter:junit-jupiter-engine"
+
+[libraries.junit-platform-launcher]
+module = "org.junit.platform:junit-platform-launcher"
+
+[libraries.hamcrest]
+module = "org.hamcrest:hamcrest"
+version.ref = "hamcrest"
+
+[libraries.hamkrest]
+module = "com.natpryce:hamkrest"
+version.ref = "hamkrest"
+
+[libraries.kotlinx-coroutines-test]
+module = "org.jetbrains.kotlinx:kotlinx-coroutines-test"
+version.ref = "kotlinx-coroutines"
+
+[libraries.mockito-core]
+module = "org.mockito:mockito-core"
+version.ref = "mockito"
+
+[libraries.mockito-junit-jupiter]
+module = "org.mockito:mockito-junit-jupiter"
+version.ref = "mockito"
+
+[libraries.mockito-kotlin]
+module = "org.mockito.kotlin:mockito-kotlin"
+version.ref = "mockito-kotlin"
+
+[libraries.cyface-uploader]
+module = "de.cyface:uploader"
+version.ref = "cyface-uploader"
+
+[libraries.testcontainers]
+module = "org.testcontainers:testcontainers"
+version.ref = "testcontainers"
+
+# Extensions of the build plugins
+[libraries.dokka-kotlinAsJava]
+module = "org.jetbrains.dokka:kotlin-as-java-plugin"
+version.ref = "dokka"
+
+[libraries.detekt-formatting]
+module = "io.gitlab.arturbosch.detekt:detekt-formatting"
+version.ref = "detekt"
+
+[libraries.detekt-rules-libraries]
+module = "io.gitlab.arturbosch.detekt:detekt-rules-libraries"
+version.ref = "detekt"
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }
+taskinfo = { id = "org.barfuin.gradle.taskinfo", version.ref = "taskinfo" }
+detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
+dokka = { id = "org.jetbrains.dokka", version.ref = "dokka" }
