@@ -47,7 +47,8 @@ class AuthorizationHandler : Handler<RoutingContext> {
             val username = claims.getString(PREFERRED_USERNAME_CLAIM)
                 ?: claims.getString(USERNAME_CLAIM)
                 ?: throw MissingClaim(
-                    "Missing $PREFERRED_USERNAME_CLAIM or $USERNAME_CLAIM in access token"
+                    "Missing $PREFERRED_USERNAME_CLAIM or $USERNAME_CLAIM" +
+                        " in access token"
                 )
             val uuid = claims.getString("sub")
                 ?: throw MissingClaim("Missing sub in access token")
