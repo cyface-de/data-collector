@@ -3863,7 +3863,8 @@
       "lastName": "User",
       "notBefore": 0,
       "realmRoles": [
-        "default-roles-rfr"
+        "default-roles-rfr",
+        "municipality-manager"
       ],
       "requiredActions": [],
       "totp": false,
