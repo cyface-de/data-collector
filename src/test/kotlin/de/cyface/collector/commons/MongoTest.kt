@@ -51,7 +51,10 @@ class MongoTest {
      */
     fun setUpMongoDatabase() {
         this.internalPort = 27017 // Only works with the default internal port
-        this.mongo = GenericContainer("mongo:5.0.33")
+        // MongoDB 8 does not start on Linux kernels 6.19 to 7.0.13
+        // (SERVER-121912). There, set MONGO_IMAGE=mongo:7.0.50.
+        val image = System.getenv("MONGO_IMAGE") ?: "mongo:8.0.40"
+        this.mongo = GenericContainer(image)
             .withExposedPorts(internalPort)
         mongo!!.start()
     }
