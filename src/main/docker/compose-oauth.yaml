@@ -37,7 +37,8 @@ services:
   # Mongo Database Container
   mongo:
     container_name: collector_mongo
-    image: mongo:5.0.33
+    # MONGO_IMAGE=mongo:7.0.50 on Linux kernels 6.19 to 7.0.13
+    image: ${MONGO_IMAGE:-mongo:8.0.40}
     ports:
       - "127.0.0.1:27019:27017"
     volumes:
