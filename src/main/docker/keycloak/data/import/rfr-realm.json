@@ -2582,6 +2582,32 @@
           "name": "Client IP Address",
           "protocol": "openid-connect",
           "protocolMapper": "oidc-usersessionmodel-note-mapper"
+        },
+        {
+          "config": {
+            "access.token.claim": "true",
+            "id.token.claim": "false",
+            "included.client.audience": "collector",
+            "introspection.token.claim": "false",
+            "lightweight.claim": "false"
+          },
+          "consentRequired": false,
+          "name": "collector-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper"
+        },
+        {
+          "config": {
+            "access.token.claim": "true",
+            "id.token.claim": "false",
+            "included.client.audience": "provider",
+            "introspection.token.claim": "false",
+            "lightweight.claim": "false"
+          },
+          "consentRequired": false,
+          "name": "provider-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper"
         }
       ],
       "publicClient": false,
