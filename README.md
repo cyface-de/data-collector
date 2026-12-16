@@ -278,15 +278,21 @@ Keycloak keeps its database in `./src/main/docker/keycloak/data/h2`. After an
 update of Keycloak or of the realm, delete this folder. Otherwise Keycloak
 does not start or keeps the old realm.
 
-You cannot obtain a token for the collector from outside the Docker network
-in this setup. The realm allows the password grant only for `test-client`, and
-its tokens do not carry the audience `collector`, which Keycloak requires for
-the token introspection of the collector. The app clients (`ios-app`,
-`android-app`) carry this audience, but log in through a browser, which cannot
-reach `authentication:8080` from the host.
+For manual uploads, get a token of the test user `test@cyface.de` through
+`test-client`, the only client with the password grant. Its tokens carry the
+audience `collector`, which Keycloak requires for the token introspection of
+the collector:
 
-For manual uploads with a token, use the JWT setup (`compose-jwt.yaml`)
-with a key pair of your own (see `CYFACE_JWKS` in "Running from Docker").
+```bash
+TOKEN=$(curl -s -d client_id=test-client -d client_secret=dev-secret \
+  -d username=test@cyface.de -d password=test -d grant_type=password \
+  http://localhost:8081/realms/rfr/protocol/openid-connect/token \
+  | jq -r .access_token)
+```
+
+Send it as `Authorization: Bearer $TOKEN`. Without Keycloak, use the JWT
+setup (`compose-jwt.yaml`) with a key pair of your own (see `CYFACE_JWKS` in
+"Running from Docker").
 
 ## Architecture
 
