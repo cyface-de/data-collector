@@ -1,7 +1,7 @@
 # Module collector
 
 ![https://vertx.io](https://img.shields.io/badge/vert.x-4.5.36-purple.svg)
-![https://mongodb.com/](https://img.shields.io/badge/mongo-5.0.33-purple.svg)
+![https://mongodb.com/](https://img.shields.io/badge/mongo-8.0.40-purple.svg)
 ![https://github.com/cyface-de/data-collector/actions](https://github.com/cyface-de/data-collector/actions/workflows/gradle_build.yml/badge.svg)
 
 This application represents the [Cyface](https://cyface.de) data collector software.
@@ -350,6 +350,11 @@ Java 25. For the same reason the Detekt tasks use the JVM target 22. Gradle
 downloads both JDKs if they are missing. Any JDK from 17 on starts `./gradlew`.
 
 The tests use Testcontainers and need a running Docker.
+
+The tests and the compose files use `mongo:8.0.40`. MongoDB 8 does not start
+on Linux kernels 6.19 to 7.0.13 (SERVER-121912), which includes current
+Docker Desktop. There, set `MONGO_IMAGE=mongo:7.0.50` for the tests and for
+`docker compose`.
 
 Code quality rules (Detekt, `config/detekt.yml`):
 
