@@ -21,7 +21,7 @@ rootProject.name = "collector"
 
 plugins {
     // Required to publish Gradle Build Scans from Github Workflow
-    id("com.gradle.develocity") version("4.6.1")
+    id("com.gradle.develocity") version("4.6.2")
     // Add to support Gradle 8+ Toolchains
     id("org.gradle.toolchains.foojay-resolver-convention") version("1.0.0")
 }
