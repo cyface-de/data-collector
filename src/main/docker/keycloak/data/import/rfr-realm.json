@@ -465,110 +465,6 @@
       "topLevel": true
     },
     {
-      "alias": "first broker login with profile review Account verification options",
-      "authenticationExecutions": [
-        {
-          "authenticator": "idp-email-verification",
-          "authenticatorFlow": false,
-          "autheticatorFlow": false,
-          "priority": 10,
-          "requirement": "ALTERNATIVE",
-          "userSetupAllowed": false
-        },
-        {
-          "authenticatorFlow": true,
-          "autheticatorFlow": true,
-          "flowAlias": "first broker login with profile review Verify Existing Account by Re-authentication",
-          "priority": 20,
-          "requirement": "ALTERNATIVE",
-          "userSetupAllowed": false
-        }
-      ],
-      "builtIn": false,
-      "description": "Method with which to verity the existing account",
-      "id": "a2c85dc0-c08a-4710-87b2-959fa5246d09",
-      "providerId": "basic-flow",
-      "topLevel": false
-    },
-    {
-      "alias": "first broker login with profile review First broker login - Conditional OTP",
-      "authenticationExecutions": [
-        {
-          "authenticator": "conditional-user-configured",
-          "authenticatorFlow": false,
-          "autheticatorFlow": false,
-          "priority": 10,
-          "requirement": "REQUIRED",
-          "userSetupAllowed": false
-        },
-        {
-          "authenticator": "auth-otp-form",
-          "authenticatorFlow": false,
-          "autheticatorFlow": false,
-          "priority": 20,
-          "requirement": "REQUIRED",
-          "userSetupAllowed": false
-        }
-      ],
-      "builtIn": false,
-      "description": "Flow to determine if the OTP is required for the authentication",
-      "id": "a0a0ec3e-1485-4b00-ab9b-96c2f39910fb",
-      "providerId": "basic-flow",
-      "topLevel": false
-    },
-    {
-      "alias": "first broker login with profile review Handle Existing Account",
-      "authenticationExecutions": [
-        {
-          "authenticator": "idp-confirm-link",
-          "authenticatorFlow": false,
-          "autheticatorFlow": false,
-          "priority": 10,
-          "requirement": "REQUIRED",
-          "userSetupAllowed": false
-        },
-        {
-          "authenticatorFlow": true,
-          "autheticatorFlow": true,
-          "flowAlias": "first broker login with profile review Account verification options",
-          "priority": 21,
-          "requirement": "REQUIRED",
-          "userSetupAllowed": false
-        }
-      ],
-      "builtIn": false,
-      "description": "Handle what to do if there is existing account with same email/username like authenticated identity provider",
-      "id": "40af0e0c-2a81-47f1-ac7b-b1cad01175c0",
-      "providerId": "basic-flow",
-      "topLevel": false
-    },
-    {
-      "alias": "first broker login with profile review Verify Existing Account by Re-authentication",
-      "authenticationExecutions": [
-        {
-          "authenticator": "idp-username-password-form",
-          "authenticatorFlow": false,
-          "autheticatorFlow": false,
-          "priority": 10,
-          "requirement": "REQUIRED",
-          "userSetupAllowed": false
-        },
-        {
-          "authenticatorFlow": true,
-          "autheticatorFlow": true,
-          "flowAlias": "first broker login with profile review First broker login - Conditional OTP",
-          "priority": 20,
-          "requirement": "CONDITIONAL",
-          "userSetupAllowed": false
-        }
-      ],
-      "builtIn": false,
-      "description": "Reauthentication of existing account",
-      "id": "e8d49cf0-3142-44ab-b157-9e3334ea0da4",
-      "providerId": "basic-flow",
-      "topLevel": false
-    },
-    {
       "alias": "forms",
       "authenticationExecutions": [
         {
@@ -649,59 +545,6 @@
       "topLevel": false
     },
     {
-      "alias": "registration-with-area",
-      "authenticationExecutions": [
-        {
-          "authenticator": "registration-page-form",
-          "authenticatorFlow": true,
-          "autheticatorFlow": true,
-          "flowAlias": "registration-with-area registration form",
-          "priority": 10,
-          "requirement": "REQUIRED",
-          "userSetupAllowed": false
-        }
-      ],
-      "builtIn": false,
-      "description": "registration flow with area selection",
-      "id": "4b62c972-273b-41c3-bddc-184937b0a9e3",
-      "providerId": "basic-flow",
-      "topLevel": true
-    },
-    {
-      "alias": "registration-with-area registration form",
-      "authenticationExecutions": [
-        {
-          "authenticator": "registration-user-creation",
-          "authenticatorFlow": false,
-          "autheticatorFlow": false,
-          "priority": 20,
-          "requirement": "REQUIRED",
-          "userSetupAllowed": false
-        },
-        {
-          "authenticator": "registration-password-action",
-          "authenticatorFlow": false,
-          "autheticatorFlow": false,
-          "priority": 60,
-          "requirement": "REQUIRED",
-          "userSetupAllowed": false
-        },
-        {
-          "authenticator": "registration-recaptcha-action",
-          "authenticatorFlow": false,
-          "autheticatorFlow": false,
-          "priority": 61,
-          "requirement": "DISABLED",
-          "userSetupAllowed": false
-        }
-      ],
-      "builtIn": false,
-      "description": "registration form",
-      "id": "2605445b-e206-4d3d-a787-3105239bb538",
-      "providerId": "form-flow",
-      "topLevel": false
-    },
-    {
       "alias": "reset credentials",
       "authenticationExecutions": [
         {
@@ -764,158 +607,11 @@
   ],
   "authenticatorConfig": [
     {
-      "alias": "Copy of first broker login create unique user config",
-      "config": {
-        "require.password.update.after.registration": "false"
-      },
-      "id": "6dd22c95-7308-4758-adc2-09d346b7e464"
-    },
-    {
-      "alias": "Copy of first broker login create unique user config",
-      "config": {
-        "require.password.update.after.registration": "false"
-      },
-      "id": "834391ad-c82d-4c9f-94a5-9a09c3194840"
-    },
-    {
-      "alias": "Copy of first broker login create unique user config",
-      "config": {
-        "require.password.update.after.registration": "false"
-      },
-      "id": "8bce9504-ae3e-4ba8-83ba-822c09c23985"
-    },
-    {
-      "alias": "Copy of first broker login review profile config",
-      "config": {
-        "update.profile.on.first.login": "on"
-      },
-      "id": "110e84c9-7107-4d9c-a37d-6c7b24bc1273"
-    },
-    {
-      "alias": "Copy of first broker login review profile config",
-      "config": {
-        "update.profile.on.first.login": "on"
-      },
-      "id": "b3f157a8-76d0-48e7-98ca-bf6c9db65b07"
-    },
-    {
-      "alias": "Copy of first broker login review profile config",
-      "config": {
-        "update.profile.on.first.login": "on"
-      },
-      "id": "4bdf5015-3b52-4e9d-83ae-8ef41d1351bf"
-    },
-    {
-      "alias": "asd",
-      "config": {
-        "update.profile.on.first.login": "on"
-      },
-      "id": "488574a3-7001-4dbb-b6fe-5c5ba7615db6"
-    },
-    {
-      "alias": "asd",
-      "config": {
-        "update.profile.on.first.login": "on"
-      },
-      "id": "111d30a1-2d82-443a-972a-2114de3629e0"
-    },
-    {
-      "alias": "asd",
-      "config": {
-        "update.profile.on.first.login": "missing"
-      },
-      "id": "8b0dce6c-17ce-4d17-bfa2-4c9854748671"
-    },
-    {
-      "alias": "asd",
-      "config": {
-        "update.profile.on.first.login": "on"
-      },
-      "id": "673da7e9-5940-495a-b686-8b195ebd1a09"
-    },
-    {
-      "alias": "asd",
-      "config": {
-        "update.profile.on.first.login": "on"
-      },
-      "id": "c77ea562-b79c-4929-b737-4522c372cbc0"
-    },
-    {
-      "alias": "asd",
-      "config": {
-        "update.profile.on.first.login": "on"
-      },
-      "id": "c5d33c08-45e7-4e02-9c0a-8967ed7be491"
-    },
-    {
-      "alias": "asd",
-      "config": {
-        "update.profile.on.first.login": "on"
-      },
-      "id": "afa783f2-30d6-4a12-af0c-c9374c00e705"
-    },
-    {
-      "alias": "asd",
-      "config": {
-        "update.profile.on.first.login": "on"
-      },
-      "id": "8be23732-5455-4322-94c1-23e3a8e46c28"
-    },
-    {
-      "alias": "asda",
-      "config": {
-        "update.profile.on.first.login": "missing"
-      },
-      "id": "dfa6d795-7147-49eb-8bf2-4fd92d107c02"
-    },
-    {
       "alias": "create unique user config",
       "config": {
         "require.password.update.after.registration": "false"
       },
       "id": "5a3c6902-7134-4af2-87d4-8571ee9eecca"
-    },
-    {
-      "alias": "first broker login with profile review create unique user config",
-      "config": {
-        "require.password.update.after.registration": "false"
-      },
-      "id": "2ed86be3-37dc-43bc-8f87-ec6fabed2f58"
-    },
-    {
-      "alias": "first broker login with profile review review profile config",
-      "config": {
-        "update.profile.on.first.login": "on"
-      },
-      "id": "8d1c79d8-37a8-482a-ae1f-b3afa543e3b7"
-    },
-    {
-      "alias": "first broker login2 create unique user config",
-      "config": {
-        "require.password.update.after.registration": "false"
-      },
-      "id": "ae59e115-f8a6-4c3a-8a73-bbba4f50c3b7"
-    },
-    {
-      "alias": "first broker login2 review profile config",
-      "config": {
-        "update.profile.on.first.login": "on"
-      },
-      "id": "5ad161e9-32a1-4923-a8c5-dc72d6bdb26a"
-    },
-    {
-      "alias": "first broker login3 create unique user config",
-      "config": {
-        "require.password.update.after.registration": "false"
-      },
-      "id": "9102e9bc-6a08-4282-b5b6-1b40dea6f1c2"
-    },
-    {
-      "alias": "first broker login3 review profile config",
-      "config": {
-        "update.profile.on.first.login": "missing"
-      },
-      "id": "867b6b65-c65d-4746-9bde-98b4dc15b912"
     },
     {
       "alias": "password-on-register",
@@ -2017,58 +1713,6 @@
       "adminUrl": "",
       "alwaysDisplayInConsole": false,
       "attributes": {
-        "backchannel.logout.revoke.offline.tokens": "false",
-        "backchannel.logout.session.required": "true",
-        "oauth2.device.authorization.grant.enabled": "false",
-        "oidc.ciba.grant.enabled": "false",
-        "post.logout.redirect.uris": "+",
-        "realm_client": "false"
-      },
-      "authenticationFlowBindingOverrides": {},
-      "baseUrl": "",
-      "bearerOnly": false,
-      "clientAuthenticatorType": "client-secret",
-      "clientId": "demo-client",
-      "consentRequired": false,
-      "defaultClientScopes": [
-        "acr",
-        "basic",
-        "email",
-        "profile",
-        "roles",
-        "web-origins"
-      ],
-      "description": "App Auth Demo Client",
-      "directAccessGrantsEnabled": false,
-      "enabled": true,
-      "frontchannelLogout": true,
-      "fullScopeAllowed": true,
-      "id": "82ce024b-c083-4cac-9b26-62257afc26f8",
-      "implicitFlowEnabled": false,
-      "name": "demo-client",
-      "nodeReRegistrationTimeout": -1,
-      "notBefore": 0,
-      "optionalClientScopes": [
-        "address",
-        "microprofile-jwt",
-        "offline_access",
-        "phone"
-      ],
-      "protocol": "openid-connect",
-      "publicClient": true,
-      "redirectUris": [
-        "de.cyface.app.demo:/oauth"
-      ],
-      "rootUrl": "",
-      "serviceAccountsEnabled": false,
-      "standardFlowEnabled": true,
-      "surrogateAuthRequired": false,
-      "webOrigins": []
-    },
-    {
-      "adminUrl": "",
-      "alwaysDisplayInConsole": false,
-      "attributes": {
         "acr.loa.map": "{}",
         "backchannel.logout.revoke.offline.tokens": "false",
         "backchannel.logout.session.required": "true",
@@ -2206,60 +1850,6 @@
       "standardFlowEnabled": true,
       "surrogateAuthRequired": false,
       "webOrigins": []
-    },
-    {
-      "adminUrl": "",
-      "alwaysDisplayInConsole": false,
-      "attributes": {
-        "backchannel.logout.revoke.offline.tokens": "false",
-        "backchannel.logout.session.required": "true",
-        "oauth2.device.authorization.grant.enabled": "false",
-        "oidc.ciba.grant.enabled": "false",
-        "post.logout.redirect.uris": "+",
-        "realm_client": "false"
-      },
-      "authenticationFlowBindingOverrides": {},
-      "baseUrl": "",
-      "bearerOnly": false,
-      "clientAuthenticatorType": "client-secret",
-      "clientId": "postman",
-      "consentRequired": false,
-      "defaultClientScopes": [
-        "acr",
-        "basic",
-        "email",
-        "profile",
-        "roles",
-        "web-origins"
-      ],
-      "description": "Postman API Testing and Debugging Tool",
-      "directAccessGrantsEnabled": false,
-      "enabled": true,
-      "frontchannelLogout": true,
-      "fullScopeAllowed": true,
-      "id": "03f4eed0-6ee8-4973-83e7-b642987aae39",
-      "implicitFlowEnabled": false,
-      "name": "Postman",
-      "nodeReRegistrationTimeout": -1,
-      "notBefore": 0,
-      "optionalClientScopes": [
-        "address",
-        "microprofile-jwt",
-        "offline_access",
-        "phone"
-      ],
-      "protocol": "openid-connect",
-      "publicClient": true,
-      "redirectUris": [
-        "/*"
-      ],
-      "rootUrl": "",
-      "serviceAccountsEnabled": false,
-      "standardFlowEnabled": true,
-      "surrogateAuthRequired": false,
-      "webOrigins": [
-        "/*"
-      ]
     },
     {
       "adminUrl": "http://localhost:8086",
@@ -2476,113 +2066,12 @@
       ]
     },
     {
-      "adminUrl": "",
-      "alwaysDisplayInConsole": false,
-      "attributes": {
-        "backchannel.logout.revoke.offline.tokens": "false",
-        "backchannel.logout.session.required": "true",
-        "client.secret.creation.time": "1750946539",
-        "oauth2.device.authorization.grant.enabled": "false",
-        "oidc.ciba.grant.enabled": "false",
-        "post.logout.redirect.uris": "+",
-        "realm_client": "false"
-      },
-      "authenticationFlowBindingOverrides": {},
-      "authorizationServicesEnabled": true,
-      "authorizationSettings": {
-        "allowRemoteResourceManagement": true,
-        "decisionStrategy": "UNANIMOUS",
-        "policies": [],
-        "policyEnforcementMode": "ENFORCING",
-        "resources": [
-          {
-            "attributes": {},
-            "name": "Default Resource",
-            "ownerManagedAccess": false,
-            "type": "urn:test-client:resources:default",
-            "uris": [
-              "/*"
-            ]
-          }
-        ],
-        "scopes": []
-      },
-      "baseUrl": "",
-      "bearerOnly": false,
       "clientAuthenticatorType": "client-secret",
       "clientId": "test-client",
-      "consentRequired": false,
-      "defaultClientScopes": [
-        "acr",
-        "basic",
-        "email",
-        "profile",
-        "roles",
-        "web-origins"
-      ],
-      "description": "A client used by unit tests to aqcuire a valid auth token.",
       "directAccessGrantsEnabled": true,
       "enabled": true,
-      "frontchannelLogout": true,
-      "fullScopeAllowed": true,
-      "id": "b5cc09b1-2e08-4684-8bc4-66885f18a2c7",
-      "implicitFlowEnabled": true,
-      "name": "Unit Test",
-      "nodeReRegistrationTimeout": -1,
-      "notBefore": 0,
-      "optionalClientScopes": [
-        "address",
-        "microprofile-jwt",
-        "offline_access",
-        "phone"
-      ],
       "protocol": "openid-connect",
       "protocolMappers": [
-        {
-          "config": {
-            "access.token.claim": "true",
-            "claim.name": "clientHost",
-            "id.token.claim": "true",
-            "jsonType.label": "String",
-            "user.session.note": "clientHost",
-            "userinfo.token.claim": "true"
-          },
-          "consentRequired": false,
-          "id": "7f316dae-ef88-4eac-a00c-d58c9d93976d",
-          "name": "Client Host",
-          "protocol": "openid-connect",
-          "protocolMapper": "oidc-usersessionmodel-note-mapper"
-        },
-        {
-          "config": {
-            "access.token.claim": "true",
-            "claim.name": "client_id",
-            "id.token.claim": "true",
-            "jsonType.label": "String",
-            "user.session.note": "client_id",
-            "userinfo.token.claim": "true"
-          },
-          "consentRequired": false,
-          "id": "04615e8a-085d-48e6-aeec-eafba7af9b47",
-          "name": "Client ID",
-          "protocol": "openid-connect",
-          "protocolMapper": "oidc-usersessionmodel-note-mapper"
-        },
-        {
-          "config": {
-            "access.token.claim": "true",
-            "claim.name": "clientAddress",
-            "id.token.claim": "true",
-            "jsonType.label": "String",
-            "user.session.note": "clientAddress",
-            "userinfo.token.claim": "true"
-          },
-          "consentRequired": false,
-          "id": "81a7c84e-92a9-4165-9f9f-e613c5007bdc",
-          "name": "Client IP Address",
-          "protocol": "openid-connect",
-          "protocolMapper": "oidc-usersessionmodel-note-mapper"
-        },
         {
           "config": {
             "access.token.claim": "true",
@@ -2611,17 +2100,8 @@
         }
       ],
       "publicClient": false,
-      "redirectUris": [
-        "/*"
-      ],
-      "rootUrl": "",
       "secret": "dev-secret",
-      "serviceAccountsEnabled": true,
-      "standardFlowEnabled": true,
-      "surrogateAuthRequired": false,
-      "webOrigins": [
-        "/*"
-      ]
+      "standardFlowEnabled": false
     },
     {
       "adminUrl": "",
@@ -2706,49 +2186,12 @@
       ]
     },
     {
-      "adminUrl": "",
-      "alwaysDisplayInConsole": false,
       "attributes": {
-        "backchannel.logout.revoke.offline.tokens": "false",
-        "backchannel.logout.session.required": "true",
-        "display.on.consent.screen": "false",
-        "frontchannel.logout.session.required": "true",
-        "oauth2.device.authorization.grant.enabled": "false",
-        "oidc.ciba.grant.enabled": "false",
-        "post.logout.redirect.uris": "+",
-        "realm_client": "false",
-        "standard.token.exchange.enabled": "false"
+        "post.logout.redirect.uris": "+"
       },
-      "authenticationFlowBindingOverrides": {},
-      "baseUrl": "",
-      "bearerOnly": false,
-      "clientAuthenticatorType": "client-secret",
       "clientId": "web-app_dev",
-      "consentRequired": false,
-      "defaultClientScopes": [
-        "acr",
-        "basic",
-        "email",
-        "profile",
-        "roles",
-        "web-origins"
-      ],
-      "description": "",
       "directAccessGrantsEnabled": false,
       "enabled": true,
-      "frontchannelLogout": true,
-      "fullScopeAllowed": true,
-      "id": "e068c8dc-df5c-4272-bf18-70b3c3597e55",
-      "implicitFlowEnabled": false,
-      "name": "",
-      "nodeReRegistrationTimeout": -1,
-      "notBefore": 0,
-      "optionalClientScopes": [
-        "address",
-        "microprofile-jwt",
-        "offline_access",
-        "phone"
-      ],
       "protocol": "openid-connect",
       "protocolMappers": [
         {
@@ -2760,7 +2203,6 @@
             "lightweight.claim": "false"
           },
           "consentRequired": false,
-          "id": "1b49b07c-b306-4a1e-8e4b-8a887b849358",
           "name": "provider-audience",
           "protocol": "openid-connect",
           "protocolMapper": "oidc-audience-mapper"
@@ -2771,10 +2213,7 @@
         "http://localhost:3000/app/callback",
         "http://localhost:3000/callback"
       ],
-      "rootUrl": "",
-      "serviceAccountsEnabled": false,
       "standardFlowEnabled": true,
-      "surrogateAuthRequired": false,
       "webOrigins": [
         "+"
       ]
@@ -3433,7 +2872,6 @@
         }
       ],
       "collector": [],
-      "demo-client": [],
       "ios-app": [
         {
           "attributes": {},
@@ -3444,7 +2882,6 @@
           "name": "uma_protection"
         }
       ],
-      "postman": [],
       "provider": [
         {
           "attributes": {},
@@ -3705,18 +3142,7 @@
         }
       ],
       "security-admin-console": [],
-      "test-client": [
-        {
-          "attributes": {},
-          "clientRole": true,
-          "composite": false,
-          "containerId": "b5cc09b1-2e08-4684-8bc4-66885f18a2c7",
-          "id": "84d27f5a-0562-4394-b38b-b65772cae154",
-          "name": "uma_protection"
-        }
-      ],
-      "web-app": [],
-      "web-app_dev": []
+      "web-app": []
     },
     "realm": [
       {
@@ -3834,30 +3260,6 @@
       "serviceAccountClientId": "provider",
       "totp": false,
       "username": "service-account-provider"
-    },
-    {
-      "clientRoles": {
-        "test-client": [
-          "uma_protection"
-        ]
-      },
-      "createdTimestamp": 1750946539555,
-      "credentials": [],
-      "disableableCredentialTypes": [],
-      "emailVerified": false,
-      "enabled": true,
-      "groups": [],
-      "id": "3af04e99-87bb-4910-a8c4-c843abe5d8b2",
-      "notBefore": 0,
-      "realmRoles": [
-        "default-roles-rfr"
-      ],
-      "requiredActions": [
-        "TERMS_AND_CONDITIONS"
-      ],
-      "serviceAccountClientId": "test-client",
-      "totp": false,
-      "username": "service-account-test-client"
     },
     {
       "attributes": {
